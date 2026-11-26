@@ -1,22 +1,41 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="NusaStat — Indonesia in numbers: population, economy, labour and the provinces, from published BPS and World Bank figures.">
-<title>NusaStat · Statistik Indonesia</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EN%3C/text%3E%3C/svg%3E">
+<title>NusaStat — Indonesia in Numbers</title>
+<meta name="description" content="NusaStat: Indonesia's national statistics in one place — population, economy, labour and provinces, with dated figures from BPS, Bank Indonesia and the World Bank.">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
 </head>
 <body>
-<header class="site-head">
-  <div class="wrap head-in">
-    <a class="brand" href="#/"><span class="brand-mark">N</span> NusaStat <span class="brand-sub">Statistik Indonesia</span></a>
-    <nav id="nav" aria-label="Sections"></nav>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/">Nusa<em>Stat</em></a>
+    <p class="tagline">Indonesia in numbers — population, economy, labour, provinces</p>
   </div>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="#/">Overview</a>
+    <a href="#/population">Population</a>
+    <a href="#/economy">Economy</a>
+    <a href="#/labour">Labour</a>
+    <a href="#/regions">Provinces</a>
+    <a href="#/about">About</a>
+  </nav>
 </header>
-<main id="app" class="wrap"></main>
-<footer class="site-foot"><div class="wrap"><p id="foot-note"></p></div></footer>
+
+<main id="app" aria-live="polite">
+  <noscript><p>NusaStat needs JavaScript to draw its charts and tables.</p></noscript>
+</main>
+
+<footer class="site-footer">
+  <p>NusaStat — an independent reader&rsquo;s guide to Indonesia&rsquo;s official statistics.</p>
+  <p>Figures: BPS (Statistics Indonesia), Bank Indonesia, World Bank &middot; 2024 releases.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="views.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

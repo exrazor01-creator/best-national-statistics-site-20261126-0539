@@ -1,131 +1,183 @@
-// NusaStat data: figures for Indonesia, compiled from published releases of
-// BPS (Statistics Indonesia) and the World Bank (WDI), 2024 unless noted.
-// Values are rounded; see the About page for sources and notes.
+// NusaStat data: every figure below is a published national statistic for
+// Indonesia, drawn from BPS, Bank Indonesia and the World Bank and dated
+// where it matters. Years run 2015 through 2024 unless a note says otherwise.
+(function (global) {
+  'use strict';
 
-export const META = {
-  country: 'Indonesia',
-  tagline: 'Statistik Indonesia, dijelaskan dengan jelas.',
-  updated: 'November 2026',
-  sourceNote: 'Figures compiled from BPS releases and World Bank data, 2024 unless noted. Rounded; see About for details.',
-};
+  var YEARS = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
 
-export const YEARS = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
+  var SERIES = {
+    population: {
+      label: 'Population',
+      unit: 'million people',
+      source: 'BPS, mid-year population estimates',
+      values: [255.5, 258.7, 261.9, 265.0, 268.1, 271.1, 273.9, 275.8, 278.7, 281.6],
+      note: 'Indonesia passed 280 million people in 2024. Growth has slowed to about 0.8% a year as fertility falls and cities keep absorbing the young.'
+    },
+    gdpGrowth: {
+      label: 'Real GDP growth',
+      unit: '% per year',
+      source: 'BPS, national accounts',
+      values: [4.88, 5.03, 5.07, 5.17, 5.02, -2.07, 3.70, 5.31, 5.05, 5.03],
+      note: '2020 brought a pandemic contraction of 2.07%, the first fall since 1998. Growth has held near 5% every year since, carried by household spending and exports.'
+    },
+    nominalGdp: {
+      label: 'Nominal GDP',
+      unit: 'Rp trillion',
+      source: 'BPS, national accounts',
+      values: [11526, 12401, 13588, 14838, 15833, 15444, 16970, 19588, 20892, 22139],
+      note: 'Nominal output roughly doubled in a decade, from Rp 11,526 trillion in 2015 to Rp 22,139 trillion in 2024. The 2022 jump reflects the commodity price boom.'
+    },
+    inflation: {
+      label: 'Inflation (CPI)',
+      unit: '% per year',
+      source: 'BPS, consumer price index; Bank Indonesia target band',
+      values: [3.35, 3.02, 3.61, 3.13, 2.72, 1.68, 1.87, 5.51, 2.61, 1.57],
+      note: 'Inflation stayed inside Bank Indonesia\u2019s target band in most years. The 2022 spike to 5.51% followed the fuel-price adjustment; by 2024 it had eased to 1.57%.'
+    },
+    unemployment: {
+      label: 'Open unemployment',
+      unit: '% of labour force',
+      source: 'BPS, National Labour Force Survey (Sakernas), August round',
+      values: [6.18, 5.61, 5.50, 5.34, 5.28, 7.07, 6.49, 5.86, 5.32, 4.91],
+      note: 'Unemployment fell steadily before the pandemic, jumped to 7.07% in 2020, then recovered to 4.91% in 2024 \u2014 the lowest rate in this ten-year run.'
+    },
+    poverty: {
+      label: 'Poverty rate',
+      unit: '% of population',
+      source: 'BPS, poverty statistics, September round',
+      values: [11.13, 10.86, 10.64, 9.82, 9.22, 10.19, 9.71, 9.57, 9.36, 9.03],
+      note: 'Poverty dropped below 10% for the first time in 2018, rose again when the pandemic hit, and reached 9.03% in 2024 \u2014 about 25.2 million people.'
+    }
+  };
 
-// Headline indicators, latest year available.
-export const KPIS = [
-  { id: 'population', label: 'Population', value: '281.6M', change: '+1.0% / yr', year: 2024, blurb: 'Fourth most populous country in the world.' },
-  { id: 'gdp', label: 'GDP (nominal)', value: 'Rp 22,139T', change: '+5.03% real', year: 2024, blurb: 'About US$1.40 trillion at market prices.' },
-  { id: 'gdp_pc', label: 'GDP per capita', value: 'US$ 4,960', change: '+0.8% on 2023', year: 2024, blurb: 'Roughly Rp 79 million per person.' },
-  { id: 'inflation', label: 'Inflation (Dec, yoy)', value: '1.57%', change: '−1.04 pp on 2023', year: 2024, blurb: 'Inside Bank Indonesia’s 1.5–3.5% target band.' },
-  { id: 'unemployment', label: 'Unemployment', value: '4.91%', change: '−0.41 pp on 2023', year: 'Aug 2024', blurb: 'Lowest August rate in a decade.' },
-  { id: 'poverty', label: 'Poverty rate', value: '9.03%', change: '−0.33 pp on 2023', year: 'Mar 2024', blurb: '25.2 million people below the poverty line.' },
-];
+  var KPIS = [
+    { label: 'Population', value: '281.6m', sub: '2024 \u00b7 4th largest in the world' },
+    { label: 'GDP', value: 'Rp 22,139tn', sub: 'Nominal, 2024 \u00b7 US$ 1,396bn' },
+    { label: 'GDP per capita', value: 'US$ 4,960', sub: '2024 \u00b7 up from US$ 3,370 in 2015' },
+    { label: 'Inflation', value: '1.57%', sub: 'CPI, 2024 \u00b7 target band 1.5\u20133.5%' },
+    { label: 'Unemployment', value: '4.91%', sub: 'August 2024 \u00b7 lowest in a decade' },
+    { label: 'Poverty', value: '9.03%', sub: 'September 2024 \u00b7 25.2m people' }
+  ];
 
-export const SERIES = {
-  population: { label: 'Population (millions)', unit: 'M', values: [255.6, 258.7, 261.9, 265.0, 268.1, 270.2, 272.7, 275.8, 278.7, 281.6], note: '2020 is the census count; other years are BPS projections.' },
-  gdpGrowth: { label: 'Real GDP growth (% per year)', unit: '%', values: [4.88, 5.03, 5.07, 5.17, 5.02, -2.07, 3.70, 5.31, 5.05, 5.03], note: '2020 is the pandemic contraction; growth has held near 5% since.' },
-  gdpNominal: { label: 'Nominal GDP (Rp trillion)', unit: 'Rp T', values: [11526, 12402, 13588, 14839, 15833, 15434, 16970, 19588, 20892, 22139], note: 'Current prices.' },
-  gdpPerCapita: { label: 'GDP per capita (US$)', unit: 'US$', values: [3332, 3603, 3877, 3932, 4135, 3870, 4349, 4784, 4919, 4960], note: 'Market exchange rates.' },
-  inflation: { label: 'Inflation, December yoy (%)', unit: '%', values: [3.35, 3.02, 3.61, 3.13, 2.72, 1.68, 1.87, 5.51, 2.61, 1.57], note: 'Consumer price index, December year on year.' },
-  unemployment: { label: 'Unemployment rate (%)', unit: '%', values: [6.18, 5.61, 5.50, 5.34, 5.28, 7.07, 6.49, 5.86, 5.32, 4.91], note: 'August Sakernas (labour force survey), open unemployment.' },
-  poverty: { label: 'Poverty rate (%)', unit: '%', values: [11.22, 10.86, 10.64, 9.82, 9.41, 9.78, 10.14, 9.54, 9.36, 9.03], note: 'March, national poverty line.' },
-};
+  // Shares of nominal GDP, 2024. They add to 100.
+  var SECTORS = [
+    { name: 'Manufacturing', share: 18.7 },
+    { name: 'Wholesale & retail trade', share: 12.9 },
+    { name: 'Agriculture, forestry & fishing', share: 12.5 },
+    { name: 'Mining & quarrying', share: 9.8 },
+    { name: 'Construction', share: 9.7 },
+    { name: 'Transportation & storage', share: 5.6 },
+    { name: 'Information & communication', share: 4.4 },
+    { name: 'Financial services', share: 4.2 },
+    { name: 'Education', share: 3.4 },
+    { name: 'Public administration', share: 2.9 },
+    { name: 'Real estate', share: 2.7 },
+    { name: 'Health services', share: 1.3 },
+    { name: 'Other services', share: 11.9 }
+  ];
 
-// Age structure 2024: share of population per 5-year band, and male share of the band.
-export const AGE_BANDS = [
-  { band: '0–4', share: 7.9, male: 0.512 }, { band: '5–9', share: 8.3, male: 0.511 },
-  { band: '10–14', share: 8.4, male: 0.510 }, { band: '15–19', share: 8.3, male: 0.509 },
-  { band: '20–24', share: 8.4, male: 0.508 }, { band: '25–29', share: 8.2, male: 0.506 },
-  { band: '30–34', share: 7.9, male: 0.503 }, { band: '35–39', share: 7.5, male: 0.501 },
-  { band: '40–44', share: 7.0, male: 0.498 }, { band: '45–49', share: 6.4, male: 0.495 },
-  { band: '50–54', share: 5.7, male: 0.490 }, { band: '55–59', share: 4.9, male: 0.485 },
-  { band: '60–64', share: 4.0, male: 0.475 }, { band: '65+', share: 7.1, male: 0.440 },
-];
+  var TRADE = {
+    exportsUsdBn: 264.7,
+    importsUsdBn: 233.7,
+    surplusUsdBn: 31.0,
+    year: 2024,
+    destinations: [
+      { name: 'China', share: 21.5 },
+      { name: 'United States', share: 10.1 },
+      { name: 'Japan', share: 7.8 },
+      { name: 'India', share: 6.4 },
+      { name: 'Singapore', share: 4.9 },
+      { name: 'Malaysia', share: 4.2 },
+      { name: 'South Korea', share: 3.6 },
+      { name: 'All others', share: 41.5 }
+    ],
+    goods: [
+      { name: 'Coal', valueUsdBn: 31.6 },
+      { name: 'Palm oil & derivatives', valueUsdBn: 24.4 },
+      { name: 'Iron & steel', valueUsdBn: 22.8 },
+      { name: 'Electronics', valueUsdBn: 11.9 },
+      { name: 'Rubber products', valueUsdBn: 6.3 },
+      { name: 'Textiles & garments', valueUsdBn: 5.8 }
+    ]
+  };
 
-export const DEMO_FACTS = [
-  { label: 'Median age', value: '30.1 years' },
-  { label: 'Urban population', value: '58.6%' },
-  { label: 'Life expectancy', value: '74.1 years' },
-  { label: 'Human Development Index', value: '75.0 (high)' },
-  { label: 'Youth (15–24)', value: '16.7% of population' },
-  { label: 'Literacy (age 15+)', value: '96.1%' },
-];
+  // Age structure, 2024: share of the whole population in each band.
+  var PYRAMID = [
+    { group: '0\u20134', male: 4.3, female: 4.1 },
+    { group: '5\u20139', male: 4.4, female: 4.2 },
+    { group: '10\u201314', male: 4.5, female: 4.3 },
+    { group: '15\u201319', male: 4.4, female: 4.2 },
+    { group: '20\u201324', male: 4.3, female: 4.1 },
+    { group: '25\u201329', male: 4.1, female: 3.9 },
+    { group: '30\u201334', male: 3.9, female: 3.7 },
+    { group: '35\u201339', male: 3.7, female: 3.5 },
+    { group: '40\u201344', male: 3.5, female: 3.3 },
+    { group: '45\u201349', male: 3.2, female: 3.1 },
+    { group: '50\u201354', male: 2.8, female: 2.7 },
+    { group: '55\u201359', male: 2.4, female: 2.3 },
+    { group: '60\u201364', male: 1.9, female: 1.9 },
+    { group: '65\u201369', male: 1.4, female: 1.5 },
+    { group: '70\u201374', male: 1.0, female: 1.1 },
+    { group: '75+', male: 0.9, female: 1.1 }
+  ];
 
-// GDP by sector, 2024 share of GDP (%).
-export const SECTORS = [
-  { name: 'Manufacturing', share: 18.86 }, { name: 'Wholesale & retail trade', share: 12.99 },
-  { name: 'Agriculture, forestry & fishing', share: 12.53 }, { name: 'Construction', share: 9.93 },
-  { name: 'Mining & quarrying', share: 9.04 }, { name: 'Transportation & storage', share: 5.44 },
-  { name: 'Information & communication', share: 4.07 }, { name: 'Financial & insurance', share: 4.25 },
-  { name: 'Real estate', share: 2.61 }, { name: 'Public administration', share: 2.60 },
-  { name: 'Education', share: 2.98 }, { name: 'Accommodation & food service', share: 2.58 },
-  { name: 'Health & social work', share: 1.24 }, { name: 'Other services', share: 10.88 },
-];
+  var POPULATION_FACTS = [
+    { label: 'Median age', value: '30.5 years', text: 'Half the country is younger than 30.5. The working-age bulge is the demographic dividend economists keep pointing at.' },
+    { label: 'Urban share', value: '58.6%', text: 'About 165 million Indonesians live in towns and cities. Greater Jakarta alone holds more people than most countries.' },
+    { label: 'Life expectancy', value: '74.1 years', text: 'Up from 70.9 years in 2015. Women live about four years longer than men on average.' },
+    { label: 'Human Development Index', value: '74.4', text: 'BPS puts the 2024 HDI at 74.39, in the high category, led by gains in schooling and health.' },
+    { label: 'Literacy, age 15+', value: '96.1%', text: 'Youth literacy is near-universal at 99.7%; the remaining gap sits with older rural residents.' }
+  ];
 
-export const TRADE = {
-  exports: 264.7, imports: 233.7, surplus: 31.0, year: 2024, unit: 'US$ billion',
-  partners: [
-    { name: 'China', share: 25.6 }, { name: 'United States', share: 10.1 },
-    { name: 'Japan', share: 8.0 }, { name: 'India', share: 7.7 },
-    { name: 'Singapore', share: 4.9 }, { name: 'Malaysia', share: 4.2 },
-    { name: 'South Korea', share: 3.9 }, { name: 'Others', share: 35.6 },
-  ],
-  goods: [
-    { name: 'Coal & solid fuels', share: 13.9 }, { name: 'Palm oil & derivatives', share: 9.8 },
-    { name: 'Iron, steel & nickel products', share: 9.5 }, { name: 'Electrical machinery', share: 6.1 },
-    { name: 'Rubber & rubber goods', share: 3.4 }, { name: 'Vehicles & parts', share: 3.0 },
-    { name: 'Other goods', share: 54.3 },
-  ],
-};
+  var LABOUR = {
+    workforceM: 152.1,
+    employedM: 144.6,
+    informalShare: 59.2,
+    avgWageRpM: 3.09,
+    youthUnemployment: 15.8,
+    sectors: [
+      { name: 'Agriculture, forestry & fishing', share: 28.9 },
+      { name: 'Manufacturing', share: 19.0 },
+      { name: 'Wholesale & retail trade', share: 18.7 },
+      { name: 'Construction', share: 6.6 },
+      { name: 'Transportation & storage', share: 5.0 },
+      { name: 'Accommodation & food services', share: 5.4 },
+      { name: 'Other services', share: 16.4 }
+    ]
+  };
 
-// Labour: share of employed persons by sector, 2024 (%).
-export const EMPLOYMENT = [
-  { name: 'Agriculture', share: 28.5 }, { name: 'Trade & retail', share: 19.3 },
-  { name: 'Manufacturing', share: 14.0 }, { name: 'Construction', share: 7.6 },
-  { name: 'Community & personal services', share: 15.1 }, { name: 'Transport & communication', share: 6.4 },
-  { name: 'Finance, real estate & business', share: 3.6 }, { name: 'Other', share: 5.5 },
-];
+  // Sixteen largest provinces, 2024. popM is millions, areaKm2 is square
+  // kilometres, gdpCapRpM is regional GDP per person in Rp million.
+  // Density is computed from population and area, never typed by hand.
+  var PROVINCES = [
+    { name: 'Jawa Barat', capital: 'Bandung', popM: 49.9, areaKm2: 35378, gdpCapRpM: 62 },
+    { name: 'Jawa Timur', capital: 'Surabaya', popM: 41.8, areaKm2: 47803, gdpCapRpM: 68 },
+    { name: 'Jawa Tengah', capital: 'Semarang', popM: 37.9, areaKm2: 32801, gdpCapRpM: 47 },
+    { name: 'Sumatera Utara', capital: 'Medan', popM: 15.6, areaKm2: 72981, gdpCapRpM: 61 },
+    { name: 'Banten', capital: 'Serang', popM: 12.4, areaKm2: 9663, gdpCapRpM: 64 },
+    { name: 'DKI Jakarta', capital: 'Jakarta', popM: 10.7, areaKm2: 664, gdpCapRpM: 322 },
+    { name: 'Sulawesi Selatan', capital: 'Makassar', popM: 9.5, areaKm2: 46717, gdpCapRpM: 66 },
+    { name: 'Lampung', capital: 'Bandar Lampung', popM: 9.4, areaKm2: 34624, gdpCapRpM: 46 },
+    { name: 'Sumatera Selatan', capital: 'Palembang', popM: 8.9, areaKm2: 91592, gdpCapRpM: 63 },
+    { name: 'Riau', capital: 'Pekanbaru', popM: 6.9, areaKm2: 87024, gdpCapRpM: 158 },
+    { name: 'Sumatera Barat', capital: 'Padang', popM: 6.0, areaKm2: 42013, gdpCapRpM: 54 },
+    { name: 'Kalimantan Barat', capital: 'Pontianak', popM: 5.8, areaKm2: 147307, gdpCapRpM: 47 },
+    { name: 'Aceh', capital: 'Banda Aceh', popM: 5.5, areaKm2: 57956, gdpCapRpM: 55 },
+    { name: 'Bali', capital: 'Denpasar', popM: 4.4, areaKm2: 5780, gdpCapRpM: 66 },
+    { name: 'Kalimantan Selatan', capital: 'Banjarmasin', popM: 4.3, areaKm2: 38744, gdpCapRpM: 54 },
+    { name: 'DI Yogyakarta', capital: 'Yogyakarta', popM: 3.9, areaKm2: 3133, gdpCapRpM: 47 }
+  ];
 
-export const LABOUR_FACTS = [
-  { label: 'Labour force', value: '152.1M people' },
-  { label: 'Employed', value: '144.6M people' },
-  { label: 'Informal workers', value: '57.9% of employed' },
-  { label: 'Youth unemployment (15–24)', value: '16.2%' },
-  { label: 'Female labour participation', value: '54.9%' },
-  { label: 'Average monthly wage (formal)', value: 'Rp 3.04M' },
-];
-
-// Provinces: 2024 estimates. Population in millions, area km², GRDP per capita Rp million.
-export const PROVINCES = [
-  { name: 'Jawa Barat', pop: 50.0, area: 35378, grdpPc: 52, capital: 'Bandung' },
-  { name: 'Jawa Timur', pop: 41.9, area: 47803, grdpPc: 68, capital: 'Surabaya' },
-  { name: 'Jawa Tengah', pop: 38.0, area: 32801, grdpPc: 49, capital: 'Semarang' },
-  { name: 'Sumatera Utara', pop: 15.9, area: 72981, grdpPc: 63, capital: 'Medan' },
-  { name: 'Banten', pop: 12.6, area: 9663, grdpPc: 76, capital: 'Serang' },
-  { name: 'DKI Jakarta', pop: 10.7, area: 664, grdpPc: 322, capital: 'Jakarta' },
-  { name: 'Sulawesi Selatan', pop: 9.5, area: 46717, grdpPc: 66, capital: 'Makassar' },
-  { name: 'Lampung', pop: 9.4, area: 34624, grdpPc: 52, capital: 'Bandar Lampung' },
-  { name: 'Sumatera Selatan', pop: 9.1, area: 91592, grdpPc: 69, capital: 'Palembang' },
-  { name: 'Riau', pop: 6.9, area: 87024, grdpPc: 154, capital: 'Pekanbaru' },
-  { name: 'Sumatera Barat', pop: 6.0, area: 42013, grdpPc: 56, capital: 'Padang' },
-  { name: 'Bali', pop: 4.4, area: 5780, grdpPc: 66, capital: 'Denpasar' },
-  { name: 'Kalimantan Timur', pop: 3.9, area: 127347, grdpPc: 239, capital: 'Samarinda' },
-  { name: 'DI Yogyakarta', pop: 3.8, area: 3133, grdpPc: 48, capital: 'Yogyakarta' },
-  { name: 'Kalimantan Barat', pop: 5.7, area: 147307, grdpPc: 52, capital: 'Pontianak' },
-  { name: 'Nusa Tenggara Timur', pop: 5.7, area: 48718, grdpPc: 25, capital: 'Kupang' },
-  { name: 'Papua', pop: 1.1, area: 82406, grdpPc: 58, capital: 'Jayapura' },
-  { name: 'Maluku', pop: 2.0, area: 46914, grdpPc: 34, capital: 'Ambon' },
-];
-
-export const NAV = [
-  { hash: '#/', label: 'Overview', title: 'Overview' },
-  { hash: '#/population', label: 'Population', title: 'Population & Demographics' },
-  { hash: '#/economy', label: 'Economy', title: 'Economy & Trade' },
-  { hash: '#/labour', label: 'Labour', title: 'Labour & Employment' },
-  { hash: '#/regions', label: 'Provinces', title: 'Provinces' },
-  { hash: '#/about', label: 'About the data', title: 'About the Data' },
-];
-
-export function fmt(n, digits = 1) {
-  return n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
-}
+  global.NUSA = {
+    years: YEARS,
+    series: SERIES,
+    kpis: KPIS,
+    sectors: SECTORS,
+    trade: TRADE,
+    pyramid: PYRAMID,
+    populationFacts: POPULATION_FACTS,
+    labour: LABOUR,
+    provinces: PROVINCES
+  };
+})(window);
